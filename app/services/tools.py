@@ -95,18 +95,13 @@ def send_email(to_email: str, subject: str, content: str, attachment_path: str =
 def sanitize_html_for_reportlab(html_content):
     """
     Sanitizes HTML content for ReportLab's Paragraph parser.
-    ReportLab's img tag only supports: src, width, height, valign
-    This removes unsupported attributes like alt, style, etc.
+    Removes all img tags entirely since they cause resource loading exceptions.
     """
     soup = BeautifulSoup(html_content, "html.parser")
     
-    # Find all img tags and remove unsupported attributes
+    # Find all img tags and remove them from the DOM
     for img in soup.find_all('img'):
-        # Keep only supported attributes
-        supported_attrs = ['src', 'width', 'height', 'valign']
-        attrs_to_remove = [attr for attr in img.attrs if attr not in supported_attrs]
-        for attr in attrs_to_remove:
-            del img[attr]
+        img.decompose()
     
     return str(soup)
 
