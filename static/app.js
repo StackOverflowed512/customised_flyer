@@ -231,6 +231,10 @@ async function sendMessage() {
         }
 
         let reply = data.response;
+        
+        // Read the response out loud
+        speakResponse(reply);
+
         reply = parseMarkdown(reply);
         addMessage(reply, "bot");
     } catch (error) {
@@ -471,5 +475,24 @@ function toggleVoiceInput() {
         } catch (e) {
             console.error("Failed to start recognition:", e);
         }
+    }
+}
+
+function speakResponse(text) {
+    if ('speechSynthesis' in window) {
+        // Remove basic markdown and HTML tags for cleaner speech
+        const cleanText = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')  // Replace links with link text
+                              .replace(/[*_#]/g, '')                      // Remove formatting characters
+                              .replace(/<[^>]+>/g, '');                   // Remove HTML tags
+        
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        utterance.lang = 'en-US';
+        
+        // Stop any currently playing speech to prevent overlap
+        window.speechSynthesis.cancel();
+        
+        window.speechSynthesis.speak(utterance);
+    } else {
+        console.warn('Speech synthesis not supported in this browser.');
     }
 }
