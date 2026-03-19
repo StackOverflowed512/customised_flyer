@@ -483,7 +483,7 @@ function speakResponse(text) {
         // Remove basic markdown and HTML tags for cleaner speech
         const cleanText = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')  // Replace links with link text
                               .replace(/[*_#]/g, '')                      // Remove formatting characters
-                              .replace(/<[^>]+>/g, '');                   // Remove HTML tags
+                              .replace(/<[^>]+>/g, '');                   
         
         const utterance = new SpeechSynthesisUtterance(cleanText);
         utterance.lang = 'en-US';
