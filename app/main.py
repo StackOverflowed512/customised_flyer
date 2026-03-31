@@ -101,6 +101,7 @@ def apply_preset(selection: PresetSelect):
         "company_name": selected["company_name"],
         "ceo_email": selected["ceo_email"],
         "agent_name": f"{selected['company_name']} Assistant",
+        "industry": selected.get("industry", "Sales & Support"),
         # Auto-generated prompt handled by agent.py reading these values
         # "products": selected.get("sample_data", []) -- Removed to enforce PDF-only knowledge
     }
