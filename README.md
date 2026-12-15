@@ -16,7 +16,6 @@ OmniAgent is a robust, full-stack AI platform designed to deploy specialized, kn
 *   **Backend:** Python, FastAPI, Uvicorn
 *   **AI/LLM:** Mistral AI, Agentic System Prompting
 *   **Frontend:** HTML5, CSS3 (Vanilla), JavaScript (ES6)
-*   **Database:** SQLalchemy ORM, SQLite/PostgreSQL
 *   **Processing:** PyPDF (Extraction), ReportLab (Generation)
 *   **Environment:** Python-dotenv, Git
 
